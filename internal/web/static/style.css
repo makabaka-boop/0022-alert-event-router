@@ -1,0 +1,33 @@
+* { box-sizing: border-box; }
+body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; background: #f5f6f8; color: #222; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; background: #1f2937; color: #fff; }
+header h1 { font-size: 18px; margin: 0; }
+.health { padding: 4px 10px; border-radius: 12px; font-size: 12px; }
+.health.ok { background: #10b981; }
+.health.bad { background: #ef4444; }
+.health.unknown { background: #6b7280; }
+nav { display: flex; gap: 4px; padding: 12px 24px; background: #fff; border-bottom: 1px solid #e5e7eb; }
+.tab { border: none; background: transparent; padding: 8px 16px; cursor: pointer; border-radius: 6px; font-size: 14px; }
+.tab.active { background: #eef2ff; color: #4f46e5; font-weight: 600; }
+main { padding: 24px; max-width: 1100px; margin: 0 auto; }
+.panel { display: none; }
+.panel.active { display: block; }
+.toolbar { display: flex; gap: 8px; margin-bottom: 12px; }
+input, textarea, select, button { padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px; }
+button { background: #4f46e5; color: #fff; border: none; cursor: pointer; }
+button:hover { background: #4338ca; }
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e5e7eb; font-size: 13px; }
+th { background: #f9fafb; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: #f3f4f6; }
+form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+form input, form textarea, form select { flex: 1 1 180px; }
+form textarea { flex-basis: 100%; height: 60px; }
+.detail { margin-top: 16px; background: #fff; padding: 16px; border-radius: 8px; }
+.hidden { display: none; }
+#report-result { background: #1f2937; color: #d1fae5; padding: 12px; border-radius: 6px; white-space: pre-wrap; }
+.stats-box { background: #1f2937; color: #d1fae5; padding: 12px; border-radius: 6px; white-space: pre-wrap; font-size: 12px; }
+.retry-btn, .del-route-btn, .ack-btn { background: #10b981; font-size: 12px; padding: 4px 10px; }
+.del-route-btn { background: #ef4444; }
+.ack-btn { background: #3b82f6; }
