@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>告警事件路由服务</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>监控告警事件路由服务</h1>
+    <span id="health" class="health unknown">检测中…</span>
+  </header>
+
+  <nav>
+    <button class="tab active" data-tab="events">事件列表</button>
+    <button class="tab" data-tab="routes">路由规则</button>
+    <button class="tab" data-tab="deliveries">投递结果</button>
+    <button class="tab" data-tab="audits">审计日志</button>
+    <button class="tab" data-tab="stats">统计看板</button>
+    <button class="tab" data-tab="report">上报事件</button>
+  </nav>
+
+  <main>
+    <section id="events" class="panel active">
+      <div class="toolbar">
+        <input id="filter-source" placeholder="来源">
+        <input id="filter-level" placeholder="级别">
+        <button id="refresh-events">刷新</button>
+      </div>
+      <table id="events-table">
+        <thead><tr><th>ID</th><th>来源</th><th>级别</th><th>标题</th><th>状态</th><th>去重数</th><th>时间</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div id="event-detail" class="detail hidden"></div>
+    </section>
+
+    <section id="routes" class="panel">
+      <h2>创建路由规则</h2>
+      <form id="route-form">
+        <input id="route-name" placeholder="规则名称" required>
+        <input id="route-source" placeholder="来源 (精确值或 *)" required>
+        <input id="route-levels" placeholder="级别集合，逗号分隔 (如 ERROR,CRITICAL)" required>
+        <input id="route-tags" placeholder="标签匹配 k=v,k2=v2">
+        <select id="route-channel">
+          <option value="webhook">Webhook</option>
+          <option value="sms">短信</option>
+          <option value="email">邮件</option>
+        </select>
+        <input id="route-target" placeholder="目标 (URL/手机号/邮箱)">
+        <input id="route-priority" type="number" placeholder="优先级" value="0">
+        <button type="submit">创建规则</button>
+      </form>
+      <table id="routes-table">
+        <thead><tr><th>ID</th><th>名称</th><th>来源</th><th>级别</th><th>优先级</th><th>启用</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="deliveries" class="panel">
+      <div class="toolbar">
+        <input id="delivery-channel" placeholder="渠道">
+        <input id="delivery-status" placeholder="状态">
+        <button id="refresh-deliveries">刷新</button>
+      </div>
+      <table id="deliveries-table">
+        <thead><tr><th>ID</th><th>事件</th><th>渠道</th><th>目标</th><th>状态</th><th>错误</th><th>操作</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="audits" class="panel">
+      <div class="toolbar">
+        <input id="audit-entity-type" placeholder="实体类型 (event/route/delivery)">
+        <input id="audit-entity-id" placeholder="实体 ID">
+        <button id="refresh-audits">刷新</button>
+      </div>
+      <table id="audits-table">
+        <thead><tr><th>ID</th><th>实体</th><th>动作</th><th>操作者</th><th>原因</th><th>时间</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="stats" class="panel">
+      <div class="toolbar">
+        <button id="refresh-stats">刷新</button>
+      </div>
+      <pre id="stats-result" class="stats-box"></pre>
+    </section>
+
+    <section id="report" class="panel">
+      <h2>上报告警事件</h2>
+      <form id="event-form">
+        <input id="ev-source" placeholder="来源" required>
+        <input id="ev-level" placeholder="级别" required>
+        <input id="ev-title" placeholder="标题">
+        <textarea id="ev-message" placeholder="消息内容"></textarea>
+        <input id="ev-tags" placeholder="标签 k=v,k2=v2">
+        <button type="submit">上报事件</button>
+      </form>
+      <pre id="report-result"></pre>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
